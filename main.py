@@ -21,7 +21,7 @@ P(spam|words) =      true positive
 import math
 from pathlib import Path
 
-STOP_WORDS_THRESHOLD = 100
+FREQ_THRESHOLD = 100
 
 def add_file_to_bag_of_words(file_path, bag_of_words):
     with open(file_path, 'r', encoding='latin-1') as file:
@@ -40,7 +40,7 @@ def total_count_bow(bow):
     count = 0
     for word in bow:
         f = bow[word]
-        if f < STOP_WORDS_THRESHOLD:
+        if f < FREQ_THRESHOLD:
             continue
         count += bow.get(word, 0)
     return count
@@ -64,7 +64,7 @@ def classify_file(bag_of_words_of_spam, spam_total_count,  bag_of_words_of_ham, 
     for token in email_bow:
         freq = bag_of_words_of_spam.get(token, 0) + bag_of_words_of_ham.get(token, 0)
 
-        if freq < STOP_WORDS_THRESHOLD:
+        if freq < FREQ_THRESHOLD:
             continue
 
         if bag_of_words_of_spam.get(token, 0) != 0:
